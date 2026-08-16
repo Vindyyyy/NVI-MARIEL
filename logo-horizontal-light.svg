@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 100">
+  <g>
+    <rect x="10" y="10" width="60" height="60" rx="14" fill="#1D5EA8"></rect>
+    <rect x="34" y="34" width="60" height="60" rx="14" fill="#4C9A2A"></rect>
+    <rect x="34" y="34" width="36" height="36" fill="#0B2A4A"></rect>
+  </g>
+  <text x="130" y="52" font-family="&#39;Space Grotesk&#39;, Arial, sans-serif" font-weight="700" font-size="34" fill="#0B2A4A">NVI &amp; MARIEL</text>
+  <text x="131" y="75" font-family="Arial, sans-serif" font-weight="600" font-size="12" letter-spacing="2.2" fill="#2B2B2E">CONSULTORES ASSOCIADOS</text>
+</svg>
