@@ -317,47 +317,57 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* ============================================
-   Riscos — faixa de estatística/alerta (sem eyebrow, layout distinto)
+   Riscos — bloco editorial assimétrico (marca + afirmação grande + lista corrida)
    ============================================ */
 
 .risks {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.risks .wrap { padding-block: clamp(40px, 6vw, 64px); }
-.risks h2 {
+.risks .wrap { padding-block: clamp(56px, 8vw, 96px); }
+
+.risks-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--sp-16) var(--sp-12);
+  align-items: start;
+}
+
+.brand-mark { color: var(--blue-600); opacity: 0.55; }
+.risks-lead .brand-mark { display: block; margin-bottom: var(--sp-5); }
+
+.risks-lead h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(24px, 3.2vw, 34px);
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--navy-800);
-  max-width: 700px;
-  margin-bottom: var(--sp-8);
 }
-.risk-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+
+.risks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
 }
-.risk-item {
-  background: var(--cream-50);
-  padding: var(--sp-6);
+.risks-list li {
   display: flex;
   gap: var(--sp-4);
+  align-items: flex-start;
 }
-.risk-item .n {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--blue-600);
+.risks-list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  margin-top: 9px;
   flex-shrink: 0;
-  padding-top: 2px;
 }
-.risk-item p { font-size: 14px; line-height: 1.6; color: var(--ink); }
+.risks-list p { font-size: 15px; line-height: 1.6; color: var(--ink); }
 
-@media (max-width: 700px) {
-  .risk-list { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .risks-layout { grid-template-columns: 1fr; gap: var(--sp-8); }
 }
 
 /* ============================================
@@ -435,29 +445,54 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* ============================================
-   Diferenciais — lista com borda, 2 colunas (layout distinto de cards)
+   Diferenciais — grade assimétrica de 12 colunas, deslocada verticalmente
+   (larguras desiguais + offset — não é a mesma grade 2x2 alinhada de outras seções)
    ============================================ */
 
 .diffs-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   gap: var(--sp-10) var(--sp-8);
 }
 .diff-item {
-  border-left: 3px solid var(--blue-600);
-  padding-left: var(--sp-5);
-  /* cor única e consistente — não decorativa/arbitrária */
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
+}
+.diff-item:nth-child(1) { grid-column: 1 / 8; }
+.diff-item:nth-child(2) { grid-column: 8 / 13; margin-top: var(--sp-16); }
+.diff-item:nth-child(3) { grid-column: 1 / 6; margin-top: var(--sp-10); }
+.diff-item:nth-child(4) { grid-column: 6 / 13; }
+
+.diff-mark {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: var(--blue-600);
 }
 .diff-item h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 17px;
+  font-size: 20px;
   color: var(--navy-800);
 }
-.diff-item p { font-size: 14px; line-height: 1.55; color: var(--ink); }
+.diff-item p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 42ch;
+}
+
+@media (max-width: 860px) {
+  .diffs-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .diff-item:nth-child(1),
+  .diff-item:nth-child(2),
+  .diff-item:nth-child(3),
+  .diff-item:nth-child(4) {
+    grid-column: auto;
+    margin-top: 0;
+  }
+}
 
 @media (max-width: 700px) {
   .diffs-grid { grid-template-columns: 1fr; }
@@ -524,62 +559,83 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* ============================================
-   Casos técnicos — formato situação/atuação/resultado
-   (layout distinto dos cards de serviço: sem ícone, sem avatar, sem aspas)
+   Casos técnicos — 1 caso em destaque + 2 secundários
+   (hierarquia real: nada de três cards idênticos)
    ============================================ */
 
-.case-list {
-  display: flex;
-  flex-direction: column;
-}
-.case-item {
-  border-top: 1px solid var(--line);
-  padding-block: var(--sp-8);
-}
-.case-item:last-child { border-bottom: 1px solid var(--line); }
-
-.case-meta {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-5);
-}
 .case-index {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 15px;
   color: var(--blue-600);
   flex-shrink: 0;
 }
 .case-sector {
-  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 600;
   color: rgba(43, 43, 46, 0.6);
 }
-
-.case-body {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-8);
-}
 .case-label {
   display: block;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 13px;
   color: var(--navy-800);
-  margin-bottom: 6px;
-}
-.case-col p {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--ink);
 }
 
+/* caso em destaque */
+.case-feature {
+  background: var(--cream-100);
+  border: 1px solid var(--line);
+  padding: var(--sp-10) var(--sp-8);
+}
+.case-feature-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+.case-feature-meta .case-index { font-size: 16px; }
+.case-feature-meta .case-sector { font-size: 12px; }
+.case-feature .case-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-8);
+}
+.case-feature .case-label { font-size: 13px; margin-bottom: 6px; }
+.case-feature .case-col p { font-size: 16px; line-height: 1.6; color: var(--ink); }
+
 @media (max-width: 780px) {
-  .case-body { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .case-feature { padding: var(--sp-8) var(--sp-5); }
+  .case-feature .case-body { grid-template-columns: 1fr; gap: var(--sp-5); }
+}
+
+/* casos secundários — condensados, peso visual menor */
+.case-secondary-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-8);
+  margin-top: var(--sp-8);
+}
+.case-secondary {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.case-secondary-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+.case-secondary-meta .case-index { font-size: 13px; }
+.case-secondary-meta .case-sector { font-size: 11px; }
+.case-secondary-col .case-label { font-size: 12px; margin-bottom: 4px; }
+.case-secondary-col p { font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+@media (max-width: 700px) {
+  .case-secondary-list { grid-template-columns: 1fr; gap: var(--sp-6); }
 }
 
 /* ============================================
