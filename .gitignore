@@ -1,0 +1,4 @@
+# Claude Code tooling (local dev only, not site content)
+.agents/
+.claude/
+skills-lock.json
