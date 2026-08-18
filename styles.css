@@ -445,24 +445,22 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* ============================================
-   Diferenciais — grade assimétrica de 12 colunas, deslocada verticalmente
-   (larguras desiguais + offset — não é a mesma grade 2x2 alinhada de outras seções)
+   Diferenciais — grade de 2 colunas, alinhamento uniforme
+   (sem caixa/borda — diferencia-se dos outros grids pelo tratamento
+   tipográfico, não por offset vertical, que ficava desorganizado)
    ============================================ */
 
 .diffs-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--sp-10) var(--sp-8);
+  align-items: start;
 }
 .diff-item {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
 }
-.diff-item:nth-child(1) { grid-column: 1 / 8; }
-.diff-item:nth-child(2) { grid-column: 8 / 13; margin-top: var(--sp-16); }
-.diff-item:nth-child(3) { grid-column: 1 / 6; margin-top: var(--sp-10); }
-.diff-item:nth-child(4) { grid-column: 6 / 13; }
 
 .diff-mark {
   display: block;
@@ -485,13 +483,6 @@ button { font: inherit; cursor: pointer; }
 
 @media (max-width: 860px) {
   .diffs-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
-  .diff-item:nth-child(1),
-  .diff-item:nth-child(2),
-  .diff-item:nth-child(3),
-  .diff-item:nth-child(4) {
-    grid-column: auto;
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 700px) {
